@@ -1,0 +1,53 @@
+//连接MySQL：
+& "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p
+//切换到数据库：
+USE myApi;
+//查看user表的所有数据：
+select * from user;
+//查询特定用户：
+select * from user where user_name='张三';
+SHOW TABLES;
+CREATE TABLE IF NOT EXISTS user (id INT AUTO_INCREMENT PRIMARY KEY, user_name VARCHAR(50) NOT NULL UNIQUE, password VARCHAR(100) NOT NULL);
+\c   //取消当前输入
+//删除用户：http://127.0.0.1:8081/user/deleteUser?user_name=张三
+//添加用户：
+Method（请求方法）：POST
+URL（地址）：http://127.0.0.1:8081/user/addUser
+点击 Body 选项卡。
+选择 raw 格式。
+把右侧的文本类型从 Text 改为 JSON（这一步很重要）。
+在文本框里填入以下内容：
+{
+    "user_name": "张三",
+    "password": "888888"
+}
+点击 Send 按钮。
+
+//查询用户
+请求方法：POST（GET）
+
+URL：http://127.0.0.1:8081/user/selectUser?user_name=张三
+
+其他设置：不需要填 Body，不需要额外 Headers。
+
+点击 Send。
+
+//修改密码
+请求方法：POST（GET）
+
+URL：POST http://127.0.0.1:8081/user/updateUser
+
+Body (JSON)：
+{
+    "user_name": "张三",
+    "password": "999999"
+}
+
+点击 Send。
+
+Remove-Item -Recurse -Force docs
+go mod tidy
+go build -o myapi.exe
+swag init
+go mod tidy
+go run main.go

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>我的 Go API 可视化面板</title>
+    <style>
+    body {
+        font-family: Arial, "Microsoft YaHei", sans-serif;
+        padding: 20px;
+        background: #f4f4f4;
+    }
+    .box {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    input {
+        margin: 5px 10px 5px 0;
+        padding: 8px;
+        width: 150px;
+    }
+    button {
+        padding: 8px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button.danger {
+        background: #dc3545;
+    }
+    button.success {
+        background: #28a745;
+    }
+    pre {
+        background: #eee;
+        padding: 15px;
+        border-radius: 5px;
+        white-space: pre-wrap;
+        word-break: break-all;
+    }
+    .flex {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+</style>
+</head>
+<body>
+    <h1>🛠️ 用户管理系统 (Go API 可视化)</h1>
+    <p>后端地址：<code>http://127.0.0.1:8081</code></p>
+
+    <!-- 1. 添加用户 -->
+    <div class="box">
+        <h3>➕ 添加用户 (POST /user/addUser)</h3>
+        <div class="flex">
+            <input id="addName" placeholder="用户名 (如: 张三)">
+            <input id="addPwd" placeholder="密码 (如: 123456)">
+            <button onclick="addUser()">发送添加</button>
+        </div>
+    </div>
+
+    <!-- 2. 查询用户 -->
+    <div class="box">
+        <h3>🔍 查询用户 (POST /user/selectUser)</h3>
+        <div class="flex">
+            <input id="selName" placeholder="用户名 (如: 张三)">
+            <button onclick="selectUser()">发送查询</button>
+        </div>
+    </div>
+
+    <!-- 3. 修改用户 -->
+    <div class="box">
+        <h3>✏️ 修改密码 (POST /user/updateUser)</h3>
+        <div class="flex">
+            <input id="updName" placeholder="用户名 (如: 张三)">
+            <input id="updPwd" placeholder="新密码 (如: 999999)">
+            <button class="success" onclick="updateUser()">发送修改</button>
+        </div>
+    </div>
+
+    <!-- 4. 删除用户 -->
+    <div class="box">
+        <h3>🗑️ 删除用户 (POST /user/deleteUser)</h3>
+        <div class="flex">
+            <input id="delName" placeholder="用户名 (如: 张三)">
+            <button class="danger" onclick="deleteUser()">发送删除</button>
+        </div>
+    </div>
+
+    <!-- 响应显示区 -->
+    <div class="box">
+        <h3>📡 服务器响应</h3>
+        <pre id="responseArea">等待操作...</pre>
+    </div>
+
+    <script>
+        // 后端基础地址
+        const BASE = 'http://127.0.0.1:8081';
+
+        // 辅助函数：显示响应
+        function showResponse(data) {
+            document.getElementById('responseArea').textContent = JSON.stringify(data, null, 2);
+        }
+
+        // 1. 添加用户
+        window.addUser = function() {
+            const name = document.getElementById('addName').value;
+            const pwd = document.getElementById('addPwd').value;
+            if (!name || !pwd) { alert('请填写完整'); return; }
+            fetch(`${BASE}/user/addUser`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user_name: name, password: pwd })
+            }).then(res => res.json()).then(showResponse).catch(alert);
+        };
+
+        // 2. 查询用户 (参数放 URL 后面)
+        window.selectUser = function() {
+            const name = document.getElementById('selName').value;
+            if (!name) { alert('请输入用户名'); return; }
+            fetch(`${BASE}/user/selectUser?user_name=${encodeURIComponent(name)}`, {
+                method: 'POST'
+            }).then(res => res.json()).then(showResponse).catch(alert);
+        };
+
+        // 3. 修改用户
+        window.updateUser = function() {
+            const name = document.getElementById('updName').value;
+            const pwd = document.getElementById('updPwd').value;
+            if (!name || !pwd) { alert('请填写完整'); return; }
+            fetch(`${BASE}/user/updateUser`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user_name: name, password: pwd })
+            }).then(res => res.json()).then(showResponse).catch(alert);
+        };
+
+        // 4. 删除用户 (参数放 URL 后面)
+        window.deleteUser = function() {
+            const name = document.getElementById('delName').value;
+            if (!name) { alert('请输入用户名'); return; }
+            fetch(`${BASE}/user/deleteUser?user_name=${encodeURIComponent(name)}`, {
+                method: 'POST'
+            }).then(res => res.json()).then(showResponse).catch(alert);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+2026/08/20 08:42:48 init.go:33: Mysql Startup Normal!
+2026/08/20 08:42:48 main.go:48: Start to listening the incoming requests on http address: 127.0.0.1:8081
+2026/08/20 08:45:34 init.go:33: Mysql Startup Normal!
+2026/08/20 08:45:34 main.go:48: Start to listening the incoming requests on http address: 127.0.0.1:8081
+2026/08/20 08:55:33 init.go:33: Mysql Startup Normal!
+2026/08/20 08:55:33 main.go:48: Start to listening the incoming requests on http address: 127.0.0.1:8081
+2026/08/20 08:58:43 init.go:33: Mysql Startup Normal!
+2026/08/20 08:58:43 main.go:48: Start to listening the incoming requests on http address: 127.0.0.1:8081
+2026/08/20 09:13:12 init.go:33: Mysql Startup Normal!
+2026/08/20 09:13:12 main.go:48: Start to listening the incoming requests on http address: 127.0.0.1:8081
+2026/08/20 09:23:04 init.go:33: Mysql Startup Normal!
+2026/08/20 09:23:04 main.go:44: Start to listening the incoming requests on http address: 127.0.0.1:8081
+2026/08/20 09:24:20 init.go:33: Mysql Startup Normal!
+2026/08/20 09:24:20 main.go:44: Start to listening the incoming requests on http address: 127.0.0.1:8081
+2026/08/20 09:38:53 init.go:33: Mysql Startup Normal!
+2026/08/20 09:38:53 main.go:42: Start to listening the incoming requests on http address: 127.0.0.1:8081
+2026/08/20 09:43:18 init.go:33: Mysql Startup Normal!
+2026/08/20 09:43:18 main.go:42: Start to listening the incoming requests on http address: 127.0.0.1:8081
+2026/08/20 10:58:16 init.go:33: Mysql Startup Normal!
+2026/08/20 10:58:16 main.go:42: Start to listening the incoming requests on http address: 127.0.0.1:8081

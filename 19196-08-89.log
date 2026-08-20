@@ -1,0 +1,16 @@
+2026/08/19 14:41:16 init.go:33: Mysql Startup Normal!
+2026/08/19 14:41:16 main.go:29: Start to listening the incoming requests on http address: 127.0.0.1:8081
+2026/08/19 14:46:22 init.go:33: Mysql Startup Normal!
+2026/08/19 14:46:22 main.go:29: Start to listening the incoming requests on http address: 127.0.0.1:8081
+2026/08/19 14:51:08 init.go:33: Mysql Startup Normal!
+2026/08/19 14:51:08 main.go:29: Start to listening the incoming requests on http address: 127.0.0.1:8081
+2026/08/19 15:26:03 init.go:33: Mysql Startup Normal!
+2026/08/19 15:26:03 main.go:29: Start to listening the incoming requests on http address: 127.0.0.1:8081
+2026/08/19 15:39:16 init.go:33: Mysql Startup Normal!
+2026/08/19 15:39:16 main.go:29: Start to listening the incoming requests on http address: 127.0.0.1:8081
+2026/08/19 15:39:42 user.go:94: [调试]收到修改请求,用户名:'张三',长度:6
+2026/08/19 15:39:48 user.go:94: [调试]收到修改请求,用户名:'张三',长度:6
+2026/08/19 15:39:55 user.go:94: [调试]收到修改请求,用户名:'张三',长度:6
+2026/08/19 16:17:15 user.go:94: [调试]收到修改请求,用户名:'张三',长度:6
+2026/08/19 16:34:50 init.go:33: Mysql Startup Normal!
+2026/08/19 16:34:50 main.go:48: Start to listening the incoming requests on http address: 127.0.0.1:8081
