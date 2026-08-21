@@ -40,13 +40,13 @@ func InitRouter(g *gin.Engine) {
 		//添加用户
 		router.POST("/addUser", service.AddUser)
 		//查询用户
-		router.POST("/selectUser", service.SelectUser)
+		router.GET("/selectUser", service.SelectUser)
 
 		//删除用户
-		router.POST("/deleteUser", service.DeleteUser)
+		router.DELETE("/deleteUser", service.DeleteUser)
 
 		//修改密码
-		router.POST("/updateUser", service.UpdateUser)
+		router.PUT("/updateUser", service.UpdateUser)
 	}
 
 }
