@@ -123,7 +123,7 @@
             const name = document.getElementById('selName').value;
             if (!name) { alert('请输入用户名'); return; }
             fetch(`${BASE}/user/selectUser?user_name=${encodeURIComponent(name)}`, {
-                method: 'POST'
+                method: 'GET'
             }).then(res => res.json()).then(showResponse).catch(alert);
         };
 
@@ -133,7 +133,7 @@
             const pwd = document.getElementById('updPwd').value;
             if (!name || !pwd) { alert('请填写完整'); return; }
             fetch(`${BASE}/user/updateUser`, {
-                method: 'POST',
+                method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ user_name: name, password: pwd })
             }).then(res => res.json()).then(showResponse).catch(alert);
@@ -144,7 +144,7 @@
             const name = document.getElementById('delName').value;
             if (!name) { alert('请输入用户名'); return; }
             fetch(`${BASE}/user/deleteUser?user_name=${encodeURIComponent(name)}`, {
-                method: 'POST'
+                method: 'DELETE'
             }).then(res => res.json()).then(showResponse).catch(alert);
         };
     </script>
